@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iguanna Maker — Impressão 3D | Ideias que ganham forma</title>
+<meta name="description" content="Impressão 3D sob medida: peças personalizadas, decoração, presentes, protótipos e muito mais. Peça seu orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   IGUANNA MAKER — paleta extraída da logo
+   ============================================================ */
+:root{
+  --ink:        #181830;   /* azul-marinho quase preto (texto da logo) */
+  --paper:      #FBFAF7;   /* fundo claro */
+  --teal:       #00B3A6;
+  --orange:     #F7941D;
+  --magenta:    #E5197C;
+  --green:      #8DC63F;
+  --teal-soft:  #E3F6F4;
+  --orange-soft:#FEF1DF;
+  --magenta-soft:#FCE4EF;
+  --green-soft: #EFF6E2;
+  --grad: linear-gradient(90deg, var(--teal), var(--green), var(--orange), var(--magenta));
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(24,24,48,.08);
+  --max: 1120px;
+
+  /* >>> TROQUE AQUI: seu número de WhatsApp com DDI+DDD, só dígitos <<< */
+  /* Exemplo: 5519988887777  (55 = Brasil, 19 = DDD, depois o número)   */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- filete de filamento (assinatura visual) ---------- */
+.filament{height:5px;background:var(--grad);border-radius:99px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,247,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(24,24,48,.07);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:900;font-size:1.05rem;letter-spacing:.5px}
+.brand .mark{width:38px;height:38px}
+.brand span em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:28px;font-weight:500;font-size:.95rem}
+.nav-links a{opacity:.75;transition:opacity .2s}
+.nav-links a:hover,.nav-links a:focus-visible{opacity:1}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Outfit';font-weight:700;font-size:1rem;
+  padding:14px 26px;border-radius:99px;border:none;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,24,48,.18)}
+.btn-wa{background:#22C55E;color:#fff}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 20px;font-size:.9rem}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:4px;border-radius:99px;background:var(--grad)}
+h1{
+  font-family:'Unbounded';font-weight:900;
+  font-size:clamp(2.1rem,4.6vw,3.6rem);
+  line-height:1.12;letter-spacing:-.5px;
+}
+h1 .forma{
+  position:relative;display:inline-block;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+/* linhas de camada — textura de impressão 3D sobre a palavra */
+h1 .forma::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(to bottom, transparent 0 5px, rgba(251,250,247,.35) 5px 6px);
+  pointer-events:none;
+}
+.hero p.lead{font-size:1.18rem;font-weight:300;margin:22px 0 32px;max-width:34rem;opacity:.85}
+.hero p.lead strong{font-weight:600}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:.88rem;opacity:.6}
+
+/* impressora ilustrada */
+.printer-stage{position:relative;display:flex;justify-content:center}
+.printer-stage svg{width:100%;max-width:420px;filter:drop-shadow(0 18px 40px rgba(24,24,48,.14))}
+@keyframes nozzle{0%,100%{transform:translateX(-46px)}50%{transform:translateX(46px)}}
+@keyframes layerGrow{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.printer-stage .nozzle{animation:nozzle 3.2s ease-in-out infinite}
+.printer-stage .piece{transform-origin:bottom;animation:layerGrow 3.2s ease-in-out infinite alternate}
+
+/* ---------- seções ---------- */
+section{padding:78px 0}
+.sec-head{max-width:46rem;margin-bottom:46px}
+h2{font-family:'Unbounded';font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin-bottom:14px}
+.sec-head p{font-size:1.05rem;opacity:.78;font-weight:300}
+
+/* ---------- o que fazemos ---------- */
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mini-card{
+  background:#fff;border-radius:var(--radius);padding:26px 22px;
+  box-shadow:var(--shadow);border-top:5px solid;
+}
+.mini-card:nth-child(1){border-color:var(--teal)}
+.mini-card:nth-child(2){border-color:var(--green)}
+.mini-card:nth-child(3){border-color:var(--orange)}
+.mini-card:nth-child(4){border-color:var(--magenta)}
+.mini-card h3{font-family:'Unbounded';font-weight:500;font-size:1rem;margin:14px 0 8px}
+.mini-card p{font-size:.92rem;opacity:.75}
+.mini-card .ic{width:42px;height:42px}
+
+/* ---------- produtos ---------- */
+#produtos{background:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.prod{
+  background:var(--paper);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.prod:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(24,24,48,.13)}
+.prod-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.prod-img svg{width:62%;height:auto}
+.prod-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod-body h3{font-family:'Unbounded';font-weight:500;font-size:1.02rem}
+.prod-body p{font-size:.9rem;opacity:.72;flex:1}
+.prod-body .btn{align-self:flex-start;margin-top:8px}
+.tag{
+  align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:4px 12px;border-radius:99px;
+}
+
+/* ---------- como funciona ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}
+.step{
+  background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:var(--shadow);
+  position:relative;counter-increment:step;
+}
+.step::before{
+  content:counter(step,decimal-leading-zero);
+  font-family:'Unbounded';font-weight:900;font-size:2.4rem;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  display:block;margin-bottom:10px;
+}
+.step h3{font-family:'Unbounded';font-weight:500;font-size:1.02rem;margin-bottom:8px}
+.step p{font-size:.93rem;opacity:.75}
+
+/* ---------- materiais ---------- */
+.mat-row{display:flex;gap:14px;flex-wrap:wrap}
+.mat{
+  display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;
+  padding:10px 20px 10px 12px;box-shadow:var(--shadow);font-weight:600;font-size:.95rem;
+}
+.mat .dot{width:26px;height:26px;border-radius:50%;flex:none;border:6px solid;background:#fff}
+.mat small{font-weight:400;opacity:.6;font-size:.82rem}
+
+/* ---------- CTA final ---------- */
+.cta-final{background:var(--ink);color:#fff;border-radius:28px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--grad)}
+.cta-final h2{color:#fff;margin-bottom:12px}
+.cta-final p{opacity:.75;max-width:36rem;margin:0 auto 30px;font-weight:300}
+
+/* ---------- footer ---------- */
+footer{padding:46px 0 36px;font-size:.9rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:.95rem}
+.foot p{opacity:.55}
+
+/* ---------- responsivo ---------- */
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .printer-stage{order:-1}
+  .printer-stage svg{max-width:300px}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .nav-links{display:none}
+  .cards-4{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .cta-final{padding:48px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CONFIGURAÇÃO RÁPIDA
+     1) Troque o número do WhatsApp na constante WA_NUMBER (no
+        <script> lá no final do arquivo).
+     2) Substitua as ilustrações dos produtos por fotos reais
+        quando tiver: troque o <svg> dentro de .prod-img por
+        <img src="sua-foto.jpg" alt="...">
+     ============================================================ -->
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#topo" aria-label="Iguanna Maker — início">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="8" width="36" height="8" rx="3" fill="#181830"/>
+        <rect x="9" y="16" width="5" height="22" rx="2.5" fill="#181830"/>
+        <rect x="34" y="16" width="5" height="22" rx="2.5" fill="#181830"/>
+        <rect x="6" y="36" width="36" height="5" rx="2.5" fill="#181830"/>
+        <rect x="20" y="14" width="8" height="9" rx="2" fill="#00B3A6"/>
+        <path d="M24 23v4" stroke="#F7941D" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M17 33c0-3.9 3.1-7 7-7s7 3.1 7 7" fill="none" stroke="#E5197C" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 33c0-2.2 1.8-4 4-4s4 1.8 4 4" fill="none" stroke="#8DC63F" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>IGUANNA <em>MAKER</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#servicos">O que fazemos</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#materiais">Materiais</a>
+    </nav>
+    <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Vim pelo site da Iguanna Maker e quero fazer um orçamento.">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.2Z"/></svg>
+      Orçamento
+    </a>
+  </div>
+  <div class="filament"></div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Impressão 3D em Campinas e região</span>
+        <h1>Ideias que ganham <span class="forma">forma</span>.</h1>
+        <p class="lead">
+          A <strong>Iguanna Maker</strong> transforma a sua ideia em uma peça real, camada por camada.
+          Presentes personalizados, decoração, peças de reposição, protótipos — se dá pra imaginar,
+          a gente imprime.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa wa-link" href="#" data-msg="Olá! Vim pelo site da Iguanna Maker e quero fazer um orçamento.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.2Z"/></svg>
+            Pedir orçamento no WhatsApp
+          </a>
+          <a class="btn btn-ink" href="#produtos">Ver produtos</a>
+        </div>
+        <p class="hero-note">Resposta rápida · Orçamento sem compromisso</p>
+      </div>
+
+      <div class="printer-stage" aria-hidden="true">
+        <svg viewBox="0 0 360 340">
+          <!-- estrutura da impressora -->
+          <rect x="40" y="20" width="280" height="26" rx="8" fill="#181830"/>
+          <rect x="52" y="46" width="20" height="220" rx="8" fill="#181830"/>
+          <rect x="288" y="46" width="20" height="220" rx="8" fill="#181830"/>
+          <rect x="30" y="262" width="300" height="34" rx="10" fill="#181830"/>
+          <rect x="70" y="246" width="220" height="14" rx="6" fill="#3A3A5C"/>
+          <!-- carrinho/bico -->
+          <g class="nozzle">
+            <rect x="158" y="46" width="44" height="34" rx="7" fill="#00B3A6"/>
+            <rect x="172" y="80" width="16" height="14" rx="3" fill="#181830"/>
+            <path d="M180 94 L186 106 L174 106 Z" fill="#F7941D"/>
+            <path d="M180 106 v 96" stroke="#F7941D" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </g>
+          <!-- peça sendo impressa (espiral da logo) -->
+          <g class="piece">
+            <rect x="118" y="226" width="124" height="14" rx="7" fill="#E5197C"/>
+            <rect x="128" y="212" width="104" height="14" rx="7" fill="#F7941D"/>
+            <rect x="138" y="198" width="84"  height="14" rx="7" fill="#8DC63F"/>
+            <rect x="150" y="184" width="60"  height="14" rx="7" fill="#00B3A6"/>
+          </g>
+          <!-- bobina de filamento -->
+          <circle cx="318" cy="120" r="30" fill="none" stroke="#E5197C" stroke-width="10"/>
+          <circle cx="318" cy="120" r="10" fill="#181830"/>
+          <path d="M318 150 C 318 190, 240 170, 220 110" fill="none" stroke="#E5197C" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE FAZEMOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>O que a gente imprime?</h2>
+        <p>Estamos começando — e isso é bom pra você: atendimento direto, sem fila e com carinho em cada peça. Esses são alguns caminhos, mas pode chegar com qualquer ideia.</p>
+      </div>
+      <div class="cards-4">
+        <div class="mini-card">
+          <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="26" rx="4" fill="none" stroke="#00B3A6" stroke-width="3.5"/><path d="M16 14v-4h16v4" fill="none" stroke="#00B3A6" stroke-width="3.5"/><path d="M18 24h12M18 31h8" stroke="#00B3A6" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <h3>Personalizados</h3>
+          <p>Presentes, chaveiros, toppers de bolo, troféus e itens com nome ou logo.</p>
+        </div>
+        <div class="mini-card">
+          <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 L42 16 v16 L24 42 L6 32 V16 Z" fill="none" stroke="#8DC63F" stroke-width="3.5" stroke-linejoin="round"/><path d="M6 16 24 26 42 16M24 26v16" fill="none" stroke="#8DC63F" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <h3>Decoração e utilidades</h3>
+          <p>Vasos, organizadores, suportes e soluções práticas pra casa e escritório.</p>
+        </div>
+        <div class="mini-card">
+          <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="none" stroke="#F7941D" stroke-width="3.5"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4.5 4.5M32.5 32.5 37 37M37 11l-4.5 4.5M15.5 32.5 11 37" stroke="#F7941D" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <h3>Peças de reposição</h3>
+          <p>Aquela engrenagem, puxador ou encaixe que quebrou e não vende em loja.</p>
+        </div>
+        <div class="mini-card">
+          <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 V22 l14-10 14 10 v16" fill="none" stroke="#E5197C" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 38 v-9 h12 v9" fill="none" stroke="#E5197C" stroke-width="3.5" stroke-linejoin="round"/></svg>
+          <h3>Protótipos</h3>
+          <p>Tire seu projeto do papel: modelos funcionais pra testar antes de produzir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="produtos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Produtos que já saíram da nossa impressora</h2>
+        <p>Gostou de algum? Toca no botão e fala direto com a gente no WhatsApp — cores, tamanhos e personalização são por sua conta.</p>
+      </div>
+      <div class="prod-grid">
+
+        <!-- Produto 1: Vaso -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--teal-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M70 40 h60 l8 70 a 30 14 0 0 1 -76 0 Z" fill="#00B3A6"/>
+              <g stroke="rgba(255,255,255,.45)" stroke-width="2"><path d="M70 54h60M69 68h62M68 82h64M69 96h63M71 110h59"/></g>
+              <path d="M100 40 C 88 18, 70 16, 62 24 M100 40 C 104 14, 124 8, 136 18 M100 40 C 112 24, 128 26, 134 36" fill="none" stroke="#8DC63F" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--teal-soft);color:var(--teal)">Decoração</span>
+            <h3>Vasos geométricos</h3>
+            <p>Vasos em estilo low-poly ou espiral, em várias cores e tamanhos. Perfeitos pra suculentas.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho interesse nos *vasos geométricos* que vi no site da Iguanna Maker.">Quero esse</a>
+          </div>
+        </article>
+
+        <!-- Produto 2: Suporte de celular -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--orange-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M60 120 h80 l-12 -16 h-56 Z" fill="#F7941D"/>
+              <path d="M78 104 L118 44 h14 L92 104 Z" fill="#FBB040"/>
+              <rect x="96" y="30" width="44" height="78" rx="8" transform="rotate(14 118 69)" fill="#181830"/>
+              <rect x="103" y="38" width="32" height="58" rx="4" transform="rotate(14 119 67)" fill="#3A3A5C"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--orange-soft);color:var(--orange)">Utilidades</span>
+            <h3>Suportes de celular e tablet</h3>
+            <p>Pra mesa de trabalho, cozinha ou cabeceira. Modelos fixos, dobráveis e com porta-caneta.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho interesse nos *suportes de celular* que vi no site da Iguanna Maker.">Quero esse</a>
+          </div>
+        </article>
+
+        <!-- Produto 3: Chaveiro personalizado -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--magenta-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <circle cx="66" cy="46" r="14" fill="none" stroke="#181830" stroke-width="6"/>
+              <path d="M76 56 L92 72" stroke="#181830" stroke-width="6" stroke-linecap="round"/>
+              <rect x="84" y="64" width="84" height="40" rx="12" transform="rotate(8 126 84)" fill="#E5197C"/>
+              <text x="126" y="92" transform="rotate(8 126 84)" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#fff">EDU</text>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--magenta-soft);color:var(--magenta)">Personalizado</span>
+            <h3>Chaveiros com nome</h3>
+            <p>Seu nome, sua logo ou aquela piada interna. Ótimos pra lembrancinhas e eventos.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho interesse nos *chaveiros personalizados* que vi no site da Iguanna Maker.">Quero esse</a>
+          </div>
+        </article>
+
+        <!-- Produto 4: Organizador de mesa -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--green-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M50 70 h100 v46 a8 8 0 0 1 -8 8 h-84 a8 8 0 0 1 -8 -8 Z" fill="#8DC63F"/>
+              <path d="M50 70 h44 v54 h-36 a8 8 0 0 1 -8 -8 Z" fill="#A6D45F"/>
+              <path d="M104 70 h46 v26 h-46 Z" fill="#76A832"/>
+              <rect x="62" y="34" width="7" height="40" rx="3.5" fill="#181830"/>
+              <rect x="74" y="28" width="7" height="46" rx="3.5" fill="#E5197C"/>
+              <rect x="86" y="40" width="7" height="34" rx="3.5" fill="#00B3A6"/>
+              <rect x="112" y="78" width="30" height="6" rx="3" fill="#fff" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--green-soft);color:var(--green)">Utilidades</span>
+            <h3>Organizadores de mesa</h3>
+            <p>Porta-canetas, bandejas e divisórias sob medida pro seu setup ou escritório.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho interesse nos *organizadores de mesa* que vi no site da Iguanna Maker.">Quero esse</a>
+          </div>
+        </article>
+
+        <!-- Produto 5: Action figure / colecionável -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--teal-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <ellipse cx="100" cy="126" rx="44" ry="9" fill="#00B3A6" opacity=".5"/>
+              <circle cx="100" cy="48" r="18" fill="#00B3A6"/>
+              <rect x="86" y="64" width="28" height="36" rx="10" fill="#181830"/>
+              <path d="M86 72 L66 88 M114 72 L134 88" stroke="#181830" stroke-width="9" stroke-linecap="round"/>
+              <path d="M92 100 L86 124 M108 100 L114 124" stroke="#00B3A6" stroke-width="9" stroke-linecap="round"/>
+              <path d="M92 44 a 4 4 0 0 1 4 -4 M108 44 a 4 4 0 0 0 -4 -4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--teal-soft);color:var(--teal)">Colecionáveis</span>
+            <h3>Miniaturas e colecionáveis</h3>
+            <p>Bonecos, miniaturas pra RPG e peças de coleção. Conta pra gente o que você curte.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho interesse nas *miniaturas e colecionáveis* que vi no site da Iguanna Maker.">Quero esse</a>
+          </div>
+        </article>
+
+        <!-- Produto 6: Peça sob medida -->
+        <article class="prod">
+          <div class="prod-img" style="background:var(--orange-soft)">
+            <svg viewBox="0 0 200 150" aria-hidden="true">
+              <path d="M100 30 l10 6 v12 l10 -2 6 10 -8 8 8 8 -6 10 -10 -2 v12 l-10 6 -10 -6 v-12 l-10 2 -6 -10 8 -8 -8 -8 6 -10 10 2 v-12 Z" fill="#F7941D"/>
+              <circle cx="100" cy="74" r="12" fill="#FEF1DF"/>
+              <path d="M52 110 l16 -16 M148 110 l-16 -16" stroke="#181830" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>
+              <rect x="40" y="108" width="24" height="10" rx="5" fill="#181830"/>
+              <rect x="136" y="108" width="24" height="10" rx="5" fill="#181830"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="tag" style="background:var(--orange-soft);color:var(--orange)">Sob medida</span>
+            <h3>Sua ideia aqui</h3>
+            <p>Tem um projeto, um desenho ou só uma ideia na cabeça? A gente modela e imprime pra você.</p>
+            <a class="btn btn-wa btn-sm wa-link" href="#" data-msg="Olá! Tenho uma *ideia de peça sob medida* e quero um orçamento com a Iguanna Maker.">Quero orçar</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como funciona</h2>
+        <p>Simples como mandar um zap — porque é literalmente isso.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Você chama no WhatsApp</h3>
+          <p>Manda a ideia, uma foto de referência ou o arquivo 3D, se já tiver. A gente responde com o orçamento e o prazo.</p>
+        </div>
+        <div class="step">
+          <h3>A gente imprime</h3>
+          <p>Aprovado o orçamento, sua peça entra na fila e é impressa camada por camada, com acabamento caprichado.</p>
+        </div>
+        <div class="step">
+          <h3>Você recebe</h3>
+          <p>Combinamos a retirada ou a entrega da sua peça pronta. E se algo não ficar do jeito combinado, a gente resolve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIAIS -->
+  <section id="materiais" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Materiais e cores</h2>
+        <p>Trabalhamos com os filamentos mais usados do mercado — e te ajudamos a escolher o ideal pra sua peça.</p>
+      </div>
+      <div class="mat-row">
+        <div class="mat"><span class="dot" style="border-color:var(--teal)"></span>PLA <small>— o queridinho: ótimo acabamento e a maior variedade de cores</small></div>
+        <div class="mat"><span class="dot" style="border-color:var(--green)"></span>PLA especiais <small>— seda, matte, marmorizado e glow, sob consulta</small></div>
+        <div class="mat"><span class="dot" style="border-color:var(--orange)"></span>PETG <small>— mais resistente ao calor e impacto, ideal pra peças funcionais</small></div>
+        <div class="mat"><span class="dot" style="border-color:var(--magenta)"></span>TPU <small>— flexível e emborrachado, pra capas, vedações e amortecedores</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-final">
+        <h2>Bora dar forma à sua ideia?</h2>
+        <p>Manda uma mensagem agora — orçamento rápido, sem compromisso e sem enrolação.</p>
+        <a class="btn btn-wa wa-link" href="#" data-msg="Olá! Vim pelo site da Iguanna Maker e quero fazer um orçamento.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l1-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .7-.2 1.2Z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="filament" style="margin-bottom:36px"></div>
+  <div class="wrap foot">
+    <span class="brand" style="font-family:'Unbounded';font-weight:900">IGUANNA <em style="font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">MAKER</em></span>
+    <p>Ideias que ganham forma · Impressão 3D · © 2026 Iguanna Maker</p>
+  </div>
+</footer>
+
+<script>
+/* ===========================================================
+   >>> TROQUE AQUI O SEU NÚMERO DE WHATSAPP <<<
+   Formato: DDI + DDD + número, somente dígitos.
+   Exemplo: "5519988887777"
+   =========================================================== */
+const WA_NUMBER = "5519997479794";
+
+document.querySelectorAll(".wa-link").forEach(a => {
+  const msg = encodeURIComponent(a.dataset.msg || "Olá! Vim pelo site da Iguanna Maker.");
+  a.href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+</script>
+
+</body>
+</html>
